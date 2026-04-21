@@ -7,20 +7,11 @@ int main() {
     std::cin.tie(NULL);
 
     SkipList<int> sl;
-    int op;
-    int val;
+    int op, val;
     while (std::cin >> op >> val) {
-        if (op == 0) { // insert
-            sl.insert(val);
-        } else if (op == 1) { // delete
-            sl.deleteItem(val);
-        } else if (op == 2) { // search
-            if (sl.search(val)) {
-                std::cout << "1" << "\n";
-            } else {
-                std::cout << "0" << "\n";
-            }
-        }
+        if (op == 0) sl.insert(val);
+        else if (op == 1) sl.deleteItem(val);
+        else if (op == 2) std::cout << (sl.search(val) ? "1" : "0") << "\n";
     }
     return 0;
 }
